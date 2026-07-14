@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lançamento de Pró-Labore e Antecipação de Lucros — Ronda Alarmes e G4 Monitoramento</title>
+<style>
+  :root{
+    --azul-bic:#1237a5;
+    --azul-bic-escuro:#0c2a80;
+    --vermelho-bic:#d21f26;
+    --cinza-900:#333a45;
+    --cinza-700:#5a6270;
+    --cinza-500:#8b93a1;
+    --cinza-300:#ccd2db;
+    --cinza-100:#eef0f4;
+    --fundo:#e4e7ec;
+    --branco:#ffffff;
+    --mono:'Cascadia Mono','JetBrains Mono','Consolas','Courier New',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--mono);
+    background:var(--fundo);
+    color:var(--cinza-900);
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  /* ======== BARRA SUPERIOR ======== */
+  .topo{
+    background:var(--azul-bic);
+    color:var(--branco);
+    padding:18px 28px;
+    border-bottom:4px solid var(--azul-bic-escuro);
+  }
+  .topo h1{font-size:16px;letter-spacing:1px;font-weight:700}
+  .topo p{font-size:12px;color:#c9d4f5;letter-spacing:2px;margin-top:2px}
+
+  .container{max-width:980px;margin:24px auto;padding:0 16px}
+
+  /* ======== FORMULÁRIO ======== */
+  .card{
+    background:var(--branco);
+    border:1px solid var(--cinza-300);
+    border-radius:8px;
+    padding:24px;
+    box-shadow:0 2px 6px rgba(0,0,0,.06);
+  }
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 16px}
+  .campo{display:flex;flex-direction:column;gap:4px}
+  .c-2{grid-column:span 2}
+  .c-3{grid-column:span 3}
+  .c-4{grid-column:span 4}
+  .c-6{grid-column:span 6}
+  label{
+    font-size:11px;
+    font-weight:700;
+    color:var(--azul-bic);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  label .opc{color:var(--cinza-500);font-weight:400;text-transform:none}
+  .entrada{display:flex;gap:6px;align-items:stretch}
+  input,select{
+    font-family:var(--mono);
+    font-size:13px;
+    width:100%;
+    padding:8px 10px;
+    border:1px solid var(--cinza-300);
+    border-radius:5px;
+    color:var(--cinza-900);
+    background:var(--branco);
+    outline:none;
+  }
+  input:focus,select:focus{border-color:var(--azul-bic);box-shadow:0 0 0 2px rgba(18,55,165,.15)}
+  input[readonly]{background:var(--cinza-100);color:var(--cinza-700)}
+  .btn-copiar{
+    flex:0 0 34px;
+    border:1px solid var(--cinza-300);
+    border-radius:5px;
+    background:var(--cinza-100);
+    color:var(--cinza-700);
+    cursor:pointer;
+    font-size:14px;
+    transition:.15s;
+  }
+  .btn-copiar:hover{background:var(--azul-bic);color:#fff;border-color:var(--azul-bic)}
+  .btn-copiar.ok{background:#1a8f4a;color:#fff;border-color:#1a8f4a}
+
+  .acoes{
+    display:flex;gap:12px;margin-top:22px;align-items:center;flex-wrap:wrap;
+    border-top:1px dashed var(--cinza-300);padding-top:18px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;font-weight:700;
+    padding:10px 22px;border-radius:6px;cursor:pointer;
+    letter-spacing:.5px;transition:.15s;border:2px solid transparent;
+  }
+  .btn-primario{background:var(--azul-bic);color:#fff}
+  .btn-primario:hover{background:var(--azul-bic-escuro)}
+  .btn-secundario{background:#fff;color:var(--azul-bic);border-color:var(--azul-bic)}
+  .btn-secundario:hover{background:var(--cinza-100)}
+  .id-gerada{
+    margin-left:auto;font-size:12px;color:var(--cinza-700);
+  }
+  .id-gerada b{color:var(--vermelho-bic)}
+
+  .rotulo-secao{
+    margin:34px 0 10px;
+    font-size:12px;font-weight:700;color:var(--cinza-700);
+    text-transform:uppercase;letter-spacing:2px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .rotulo-secao::after{content:"";flex:1;border-top:1px dashed var(--cinza-500)}
+
+  /* ======== DOCUMENTO A4 ======== */
+  .folha{
+    background:var(--branco);
+    width:210mm;
+    min-height:297mm;
+    margin:0 auto 40px;
+    padding:18mm 18mm 24mm;
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+    position:relative;
+    display:flex;flex-direction:column;
+    font-size:12.5px;
+    color:var(--cinza-900);
+  }
+  .doc-cab{
+    border-bottom:3px solid var(--azul-bic);
+    padding-bottom:12px;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  }
+  .doc-cab .marca{font-size:19px;font-weight:700;color:var(--azul-bic);letter-spacing:1px}
+  .doc-cab .marca small{display:block;font-size:10px;color:var(--cinza-700);letter-spacing:3px;font-weight:400;margin-top:2px}
+  .doc-cab .tipo{
+    text-align:right;font-size:10px;color:var(--cinza-700);line-height:1.6;
+  }
+  .doc-cab .tipo b{display:block;font-size:11px;color:var(--azul-bic);letter-spacing:1px}
+
+  .doc-titulo{
+    text-align:center;margin:26px 0 6px;
+    font-size:14px;font-weight:700;color:var(--azul-bic);letter-spacing:1.5px;
+  }
+  .doc-sub{
+    text-align:center;font-size:10.5px;color:var(--cinza-500);letter-spacing:1px;margin-bottom:22px;
+  }
+  .doc-intro{
+    text-align:justify;color:var(--cinza-700);
+    border-left:3px solid var(--cinza-300);
+    padding:8px 14px;margin-bottom:24px;font-size:12px;
+  }
+  table.doc-dados{width:100%;border-collapse:collapse;margin-bottom:24px}
+  table.doc-dados td{
+    padding:8px 10px;border-bottom:1px dashed var(--cinza-300);
+    vertical-align:top;
+  }
+  table.doc-dados td.k{
+    width:34%;font-size:10.5px;font-weight:700;color:var(--cinza-700);
+    text-transform:uppercase;letter-spacing:.5px;
+  }
+  table.doc-dados td.v{color:var(--cinza-900)}
+  .doc-valor{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--cinza-100);
+    border:1px solid var(--cinza-300);
+    border-radius:6px;
+    padding:14px 18px;margin-bottom:6px;
+  }
+  .doc-valor .rot{font-size:11px;font-weight:700;color:var(--cinza-700);letter-spacing:1px}
+  .doc-valor .num{font-size:22px;font-weight:700;color:var(--azul-bic)}
+  .doc-extenso{
+    font-size:11px;color:var(--cinza-500);font-style:italic;
+    margin-bottom:28px;padding:0 4px;
+  }
+
+  /* selo de assinatura digital */
+  .selo{
+    margin:10px auto 0;
+    width:88%;
+    border:2px dashed var(--cinza-500);
+    border-radius:14px;
+    background:var(--cinza-100);
+    padding:14px 18px;
+    text-align:center;
+    color:var(--cinza-700);
+  }
+  .selo .linha-lim{color:var(--cinza-500);font-size:11px;letter-spacing:2px;user-select:none}
+  .selo .selo-rot{font-size:9.5px;text-transform:uppercase;letter-spacing:2.5px;margin:6px 0 3px}
+  .selo .selo-id{font-size:17px;font-weight:700;color:var(--vermelho-bic);letter-spacing:2px}
+  .selo .selo-meta{font-size:9.5px;color:var(--cinza-500);margin-top:4px}
+
+  .assinaturas{
+    display:flex;gap:40px;margin-top:46px;justify-content:space-between;
+  }
+  .assinaturas .bloco{flex:1;text-align:center;font-size:10.5px;color:var(--cinza-700)}
+  .assinaturas .bloco .traço{border-top:1px solid var(--cinza-700);padding-top:6px;margin-top:34px}
+  .assinaturas .bloco b{display:block;color:var(--cinza-900)}
+
+  .doc-rodape{
+    margin-top:auto;
+    border-top:1px dashed var(--cinza-500);
+    padding-top:8px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:9.5px;color:var(--cinza-500);letter-spacing:.5px;
+  }
+  .doc-rodape .dir{text-align:right}
+  .doc-rodape .dir b{color:var(--vermelho-bic)}
+
+  /* ======== IMPRESSÃO ======== */
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .topo,.card,.rotulo-secao,.nao-imprimir{display:none !important}
+    .container{max-width:none;margin:0;padding:0}
+    .folha{
+      width:210mm;min-height:297mm;margin:0;box-shadow:none;
+      padding:16mm 16mm 14mm;
+    }
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .c-2,.c-3,.c-4,.c-6{grid-column:span 2}
+    .folha{width:100%;min-height:auto;padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <h1>LANÇAMENTO DE PRÓ-LABORE E ANTECIPAÇÃO DE LUCROS DE SÓCIOS</h1>
+  <p>RONDA ALARMES E G4 MONITORAMENTO</p>
+</header>
+
+<main class="container">
+
+  <!-- ================= FORMULÁRIO ================= -->
+  <section class="card" id="formulario">
+    <div class="grid">
+
+      <div class="campo c-2">
+        <label for="vencimento">Vencimento</label>
+        <div class="entrada">
+          <input type="date" id="vencimento">
+          <button class="btn-copiar" data-copia="vencimento" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-2">
+        <label for="competencia">Competência</label>
+        <div class="entrada">
+          <input type="date" id="competencia">
+          <button class="btn-copiar" data-copia="competencia" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-2">
+        <label for="previsto">Previsto para</label>
+        <div class="entrada">
+          <input type="date" id="previsto">
+          <button class="btn-copiar" data-copia="previsto" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-2" style="grid-column:5 / span 2">
+        <label for="pagamento">Data do Pagamento</label>
+        <div class="entrada">
+          <input type="date" id="pagamento">
+          <button class="btn-copiar" data-copia="pagamento" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-3" style="grid-row:3">
+        <label for="nome">Nome</label>
+        <div class="entrada">
+          <select id="nome">
+            <option>Jeferson de Sousa Bezerra</option>
+            <option>Latercio Xavier da Silva</option>
+            <option>Ueliton Ribeiro da Silva</option>
+            <option>Zesse Ferreira</option>
+          </select>
+          <button class="btn-copiar" data-copia="nome" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-3">
+        <label for="descricao">Descrição</label>
+        <div class="entrada">
+          <select id="descricao">
+            <option>Pro Labore Mensal</option>
+            <option>Antecipação Mensal de Lucros</option>
+          </select>
+          <button class="btn-copiar" data-copia="descricao" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-3">
+        <label for="categoria">Categoria <span class="opc">(automático)</span></label>
+        <div class="entrada">
+          <input type="text" id="categoria" readonly>
+          <button class="btn-copiar" data-copia="categoria" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-3">
+        <label for="referencia">Referência <span class="opc">(automático)</span></label>
+        <div class="entrada">
+          <input type="text" id="referencia" readonly>
+          <button class="btn-copiar" data-copia="referencia" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-4">
+        <label for="detalhamento">Detalhamento <span class="opc">(automático)</span></label>
+        <div class="entrada">
+          <input type="text" id="detalhamento" readonly>
+          <button class="btn-copiar" data-copia="detalhamento" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-2">
+        <label for="valor">Valor (R$)</label>
+        <div class="entrada">
+          <input type="text" id="valor" placeholder="0,00" inputmode="decimal">
+          <button class="btn-copiar" data-copia="valor" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+      <div class="campo c-3">
+        <label for="responsavel">Responsável</label>
+        <div class="entrada">
+          <input type="text" id="responsavel" value="Flavio Linhares">
+          <button class="btn-copiar" data-copia="responsavel" title="Copiar">⧉</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn-primario" id="btnGerar">GERAR DOCUMENTO</button>
+      <button class="btn btn-secundario" id="btnImprimir">IMPRIMIR</button>
+      <span class="id-gerada" id="idGerada"></span>
+    </div>
+  </section>
+
+  <!-- ================= PRÉ-VISUALIZAÇÃO ================= -->
+  <div class="rotulo-secao">Pré-visualização do documento (A4)</div>
+
+  <section class="folha" id="documento">
+
+    <div class="doc-cab">
+      <div class="marca">RONDA ALARMES<small>&amp; G4 MONITORAMENTO</small></div>
+      <div class="tipo">
+        <b>COMPROVANTE DE LANÇAMENTO</b>
+        Pró-Labore / Antecipação de Lucros<br>
+        Emitido em: <span id="docEmissao">—</span>
+      </div>
+    </div>
+
+    <div class="doc-titulo">LANÇAMENTO DE PRÓ-LABORE E ANTECIPAÇÃO DE LUCROS DE SÓCIOS</div>
+    <div class="doc-sub">Documento interno de registro financeiro — via única</div>
+
+    <p class="doc-intro">
+      Pelo presente instrumento, registra-se, para os devidos fins administrativos e
+      contábeis, o lançamento de pagamento a sócio da empresa
+      <strong>RONDA ALARMES E G4 MONITORAMENTO</strong>, na natureza e competência abaixo
+      discriminadas, em conformidade com as deliberações societárias vigentes. Este
+      documento comprova o registro do lançamento e deve ser arquivado junto à
+      documentação financeira do período de competência.
+    </p>
+
+    <table class="doc-dados">
+      <tr><td class="k">Nome do Sócio</td>         <td class="v" id="docNome">—</td></tr>
+      <tr><td class="k">Descrição</td>             <td class="v" id="docDescricao">—</td></tr>
+      <tr><td class="k">Categoria</td>             <td class="v" id="docCategoria">—</td></tr>
+      <tr><td class="k">Referência</td>            <td class="v" id="docReferencia">—</td></tr>
+      <tr><td class="k">Detalhamento</td>          <td class="v" id="docDetalhamento">—</td></tr>
+      <tr><td class="k">Competência</td>           <td class="v" id="docCompetencia">—</td></tr>
+      <tr><td class="k">Vencimento</td>            <td class="v" id="docVencimento">—</td></tr>
+      <tr><td class="k">Previsto para</td>         <td class="v" id="docPrevisto">—</td></tr>
+      <tr><td class="k">Data do Pagamento</td>     <td class="v" id="docPagamento">—</td></tr>
+      <tr><td class="k">Responsável pelo Lançamento</td><td class="v" id="docResponsavel">—</td></tr>
+    </table>
+
+    <div class="doc-valor">
+      <span class="rot">VALOR DO LANÇAMENTO</span>
+      <span class="num" id="docValor">R$ 0,00</span>
+    </div>
+    <div class="doc-extenso" id="docExtenso">&nbsp;</div>
+
+    <div class="selo">
+      <div class="linha-lim">-------------------------------------------------------------</div>
+      <div class="selo-rot">Identificador único da transação</div>
+      <div class="selo-id" id="docId">AGUARDANDO GERAÇÃO</div>
+      <div class="selo-meta" id="docIdMeta">Clique em “Gerar Documento” para emitir o identificador</div>
+      <div class="linha-lim">-------------------------------------------------------------</div>
+    </div>
+
+    <div class="assinaturas">
+      <div class="bloco">
+        <div class="traço"><b id="docAssNome">—</b>Sócio Beneficiário</div>
+      </div>
+      <div class="bloco">
+        <div class="traço"><b id="docAssResp">—</b>Responsável pelo Lançamento</div>
+      </div>
+    </div>
+
+    <div class="doc-rodape">
+      <span>RONDA ALARMES E G4 MONITORAMENTO — documento gerado eletronicamente</span>
+      <span class="dir">ID <b id="rodapeId">——————</b> &nbsp;•&nbsp; página 1/1</span>
+    </div>
+
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const campos = ["vencimento","competencia","previsto","nome","descricao",
+                  "categoria","referencia","detalhamento","valor","responsavel"];
+
+  /* ---------- utilidades de data ---------- */
+  const p2 = n => String(n).padStart(2,"0");
+  const hojeISO = () => { const d=new Date(); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); };
+  const isoParaBR = iso => { if(!iso) return "—"; const [a,m,d]=iso.split("-"); return d+"/"+m+"/"+a; };
+  const ultimoDiaMesAnteriorISO = () => {
+    const d=new Date(); const u=new Date(d.getFullYear(), d.getMonth(), 0);
+    return u.getFullYear()+"-"+p2(u.getMonth()+1)+"-"+p2(u.getDate());
+  };
+
+  /* ---------- valor por extenso (pt-BR) ---------- */
+  function extenso(n){
+    const und=["","um","dois","três","quatro","cinco","seis","sete","oito","nove",
+      "dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+    const dez=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
+    const cen=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+    function ate999(x){
+      if(x===0) return "";
+      if(x===100) return "cem";
+      let s=[];
+      const c=Math.floor(x/100), r=x%100;
+      if(c) s.push(cen[c]);
+      if(r<20){ if(r) s.push(und[r]); }
+      else{
+        const d=Math.floor(r/10), u=r%10;
+        s.push(u? dez[d]+" e "+und[u] : dez[d]);
+      }
+      return s.join(" e ");
+    }
+    function grupos(x){
+      if(x===0) return "zero";
+      const bi=Math.floor(x/1e9), mi=Math.floor(x%1e9/1e6),
+            mil=Math.floor(x%1e6/1e3), r=x%1e3;
+      const parts=[];
+      if(bi) parts.push(ate999(bi)+(bi>1?" bilhões":" bilhão"));
+      if(mi) parts.push(ate999(mi)+(mi>1?" milhões":" milhão"));
+      if(mil) parts.push(mil===1?"mil":ate999(mil)+" mil");
+      if(r) parts.push(ate999(r));
+      return parts.join(parts.length>1 && r && r<100 ? " e " : " e ").replace(/ e $/,"");
+    }
+    const reais=Math.floor(n), cent=Math.round((n-reais)*100);
+    let t="";
+    if(reais>0) t=grupos(reais)+(reais===1?" real":" reais");
+    if(cent>0) t+=(t?" e ":"")+grupos(cent)+(cent===1?" centavo":" centavos");
+    return t||"zero reais";
+  }
+
+  /* ---------- valor: máscara ---------- */
+  function valorNumerico(){
+    const bruto=$("valor").value.replace(/\./g,"").replace(",",".").replace(/[^\d.]/g,"");
+    const n=parseFloat(bruto); return isNaN(n)?0:n;
+  }
+  const fmtBRL = n => n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  $("valor").addEventListener("blur",()=>{ const n=valorNumerico(); $("valor").value=n?fmtBRL(n):""; atualizar(); });
+
+  /* ---------- regras automáticas ---------- */
+  function aplicarCategoria(){
+    $("categoria").value = $("descricao").value==="Pro Labore Mensal"
+      ? "Pro-Labore Socios"
+      : "Antecipação Mensal de Lucros - Socios";
+  }
+  function aplicarCompetenciaDerivados(){
+    const iso=$("competencia").value;
+    if(!iso){ $("referencia").value=""; $("detalhamento").value=""; return; }
+    const [a,m]=iso.split("-");
+    $("referencia").value="COMP. "+m+"-"+a;
+    const ini="01-"+m+"-"+a;
+    const ult=new Date(+a, +m, 0).getDate();
+    $("detalhamento").value="Periodo: "+ini+" a "+p2(ult)+"-"+m+"-"+a;
+  }
+
+  /* ---------- ID da transação (aaaammdd-ssmmhh) ---------- */
+  let idAtual="";
+  function gerarId(){
+    const d=new Date();
+    idAtual=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+
+            p2(d.getSeconds())+p2(d.getMinutes())+p2(d.getHours());
+    return idAtual;
+  }
+
+  /* ---------- preview ---------- */
+  function atualizar(){
+    $("docNome").textContent=$("nome").value;
+    $("docDescricao").textContent=$("descricao").value;
+    $("docCategoria").textContent=$("categoria").value;
+    $("docReferencia").textContent=$("referencia").value;
+    $("docDetalhamento").textContent=$("detalhamento").value;
+    $("docCompetencia").textContent=isoParaBR($("competencia").value);
+    $("docVencimento").textContent=isoParaBR($("vencimento").value);
+    $("docPrevisto").textContent=isoParaBR($("previsto").value);
+    $("docPagamento").textContent=isoParaBR($("pagamento").value);
+    $("docResponsavel").textContent=$("responsavel").value||"—";
+    $("docAssNome").textContent=$("nome").value;
+    $("docAssResp").textContent=$("responsavel").value||"—";
+    const n=valorNumerico();
+    $("docValor").textContent="R$ "+fmtBRL(n);
+    $("docExtenso").innerHTML=n?("("+extenso(n)+")"):"&nbsp;";
+    $("docEmissao").textContent=new Date().toLocaleDateString("pt-BR");
+  }
+
+  function gerarDocumento(){
+    const id=gerarId();
+    $("docId").textContent=id;
+    $("docIdMeta").textContent="Registro autenticado eletronicamente em "+
+      new Date().toLocaleString("pt-BR")+" por "+($("responsavel").value||"—");
+    $("rodapeId").textContent=id;
+    $("idGerada").innerHTML="ID: <b>"+id+"</b>";
+    document.title="ID "+id+" - "+$("categoria").value+" - "+$("referencia").value+" - "+$("nome").value;
+    atualizar();
+    return id;
+  }
+
+  $("btnGerar").addEventListener("click",()=>{
+    gerarDocumento();
+    document.getElementById("documento").scrollIntoView({behavior:"smooth"});
+  });
+  $("btnImprimir").addEventListener("click",()=>{
+    if(!idAtual) gerarDocumento();
+    window.print();
+  });
+
+  /* ---------- copiar ---------- */
+  document.querySelectorAll(".btn-copiar").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const alvo=$(btn.dataset.copia);
+      const txt=alvo.type==="date" ? isoParaBR(alvo.value) : alvo.value;
+      const ok=()=>{ btn.classList.add("ok"); btn.textContent="✓";
+        setTimeout(()=>{btn.classList.remove("ok");btn.textContent="⧉";},1200); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok).catch(()=>{fallback(txt);ok();});
+      }else{ fallback(txt); ok(); }
+      function fallback(t){
+        const ta=document.createElement("textarea");
+        ta.value=t; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); ta.remove();
+      }
+    });
+  });
+
+  /* ---------- eventos de sincronização ---------- */
+  $("descricao").addEventListener("change",()=>{aplicarCategoria();atualizar();});
+  $("competencia").addEventListener("change",()=>{aplicarCompetenciaDerivados();atualizar();});
+  $("vencimento").addEventListener("change",()=>{ $("previsto").value=$("vencimento").value; $("pagamento").value=$("vencimento").value; atualizar(); });
+  $("previsto").addEventListener("change",()=>{ $("pagamento").value=$("previsto").value; atualizar(); });
+  ["pagamento","nome","responsavel"].forEach(id=>$(id).addEventListener("input",atualizar));
+
+  /* ---------- inicialização ---------- */
+  $("vencimento").value=hojeISO();
+  $("previsto").value=hojeISO();
+  $("pagamento").value=hojeISO();
+  $("competencia").value=ultimoDiaMesAnteriorISO();
+  aplicarCategoria();
+  aplicarCompetenciaDerivados();
+  atualizar();
+})();
+</script>
+</body>
+</html>
